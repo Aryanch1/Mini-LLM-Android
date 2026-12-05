@@ -1,0 +1,38 @@
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.android'
+
+android {
+    namespace 'com.aryanch.minillm'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.aryanch.minillm'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+// Deliberately minimal: the Kotlin standard library is the only
+// dependency. Networking uses HttpURLConnection and JSON uses the
+// org.json classes built into Android, so there is nothing else to
+// download.
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+}
